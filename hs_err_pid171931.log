@@ -1,0 +1,393 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 2863333376 bytes. Error detail: committing reserved memory.
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   This process has exceeded the maximum number of memory mappings (check below
+#     for `/proc/sys/vm/max_map_count` and `Total number of mappings`)
+#   This process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Zero Based Compressed Oops mode in which the Java heap is
+#     placed in the first 32GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 32GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (os_linux.cpp:2829), pid=171931, tid=171932
+#
+# JRE version:  (21.0.11+10) (build )
+# Java VM: OpenJDK 64-Bit Server VM (21.0.11+10-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, serial gc, linux-amd64)
+# Core dump will be written. Default location: Core dumps may be processed with "/usr/share/apport/apport -p%p -s%s -c%c -d%d -P%P -u%u -g%g -F%F -- %E" (or dumping to /root/mine/server/core.171931)
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dlog4j2.formatMsgNoLookups=true -Xmx4G -Xms4G server.jar --installer-force --installer 21.1.228 nogui
+
+Host: Intel(R) Xeon(R) Gold 5412U, 1 cores, 961M, Ubuntu 24.04.4 LTS
+Time: Thu May  7 11:06:20 2026 CDT elapsed time: 0.003923 seconds (0d 0h 0m 0s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x000072f64802b650):  JavaThread "Unknown thread" [_thread_in_vm, id=171932, stack(0x000072f64de17000,0x000072f64df17000) (1024K)]
+
+Stack: [0x000072f64de17000,0x000072f64df17000],  sp=0x000072f64df15440,  free space=1017k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0x1027ed8]  VMError::report_and_die(int, char const*, char const*, __va_list_tag*, Thread*, unsigned char*, void*, void*, char const*, int, unsigned long)+0x2b8  (os_linux.cpp:2829)
+V  [libjvm.so+0x102893d]
+V  [libjvm.so+0x6bfc0f]
+V  [libjvm.so+0xd0ba91]  os::pd_commit_memory(char*, unsigned long, unsigned long, bool)+0xd1
+V  [libjvm.so+0xd0432f]  os::commit_memory(char*, unsigned long, unsigned long, bool)+0x1f
+V  [libjvm.so+0x101f49b]  VirtualSpace::expand_by(unsigned long, bool)+0x15b
+V  [libjvm.so+0x88e969]  Generation::Generation(ReservedSpace, unsigned long)+0x89
+V  [libjvm.so+0xf9a6b1]  TenuredGeneration::TenuredGeneration(ReservedSpace, unsigned long, unsigned long, unsigned long, CardTableRS*)+0x41
+V  [libjvm.so+0x88f2bd]  GenerationSpec::init(ReservedSpace, CardTableRS*)+0x8d
+V  [libjvm.so+0x87b331]  GenCollectedHeap::initialize()+0x1e1
+V  [libjvm.so+0xfcb366]  universe_init()+0xd6
+V  [libjvm.so+0x8e1e77]  init_globals()+0x37
+V  [libjvm.so+0xfaa545]  Threads::create_vm(JavaVMInitArgs*, bool*)+0x2b5
+V  [libjvm.so+0x9ba18f]  JNI_CreateJavaVM+0x4f
+C  [libjli.so+0x96db]  JavaMain+0x8b
+C  [libjli.so+0xd229]  ThreadJavaMain+0x9
+C  [libc.so.6+0x9caa4]
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x000072f64f5921e0, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+Total: 0
+
+Other Threads:
+
+=>0x000072f64802b650 (exited) JavaThread "Unknown thread"    [_thread_in_vm, id=171932, stack(0x000072f64de17000,0x000072f64df17000) (1024K)]
+Total: 1
+
+Threads with active compile tasks:
+Total: 0
+
+VM state: not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread: None
+
+Heap address: 0x0000000700000000, size: 4096 MB, Compressed Oops mode: Zero based, Oop shift amount: 3
+
+CDS archive(s) mapped at: [0x0000000000000000-0x0000000000000000-0x0000000000000000), size 0, SharedBaseAddress: 0x0000000800000000, ArchiveRelocationMode: 1.
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0, Narrow klass range: 0x0
+
+GC Precious Log:
+ CardTable entry size: 512
+
+Heap:
+ def new generation   total 1258304K, used 0K [0x0000000700000000, 0x0000000755550000, 0x0000000755550000)
+  eden space 1118528K,   0% used [0x0000000700000000, 0x0000000700000000, 0x0000000744450000)
+  from space 139776K,   0% used [0x0000000744450000, 0x0000000744450000, 0x000000074ccd0000)
+  to   space 139776K,   0% used [0x000000074ccd0000, 0x000000074ccd0000, 0x0000000755550000)
+
+[error occurred during error reporting (printing heap information), id 0xb, SIGSEGV (0xb) at pc=0x000072f64edb718a]
+GC Heap History (0 events):
+No events
+
+Dll operation events (1 events):
+Event: 0.001 Loaded shared library /root/.jabba/jdk/temurin@21.0.11/lib/libjava.so
+
+Deoptimization events (0 events):
+No events
+
+Classes loaded (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+ZGC Phase Switch (0 events):
+No events
+
+VM Operations (0 events):
+No events
+
+Memory protections (1 events):
+Event: 0.001 Protecting memory [0x000072f64de17000,0x000072f64de1b000] with protection modes 0
+
+Nmethod flushes (0 events):
+No events
+
+Events (0 events):
+No events
+
+
+Dynamic libraries:
+700000000-755550000 rw-p 00000000 00:00 0 
+5d1df0e2b000-5d1df0e2c000 r-xp 00000000 fc:00 1599327                    /root/.jabba/jdk/temurin@21.0.11/bin/java
+5d1df0e2d000-5d1df0e2e000 r--p 00001000 fc:00 1599327                    /root/.jabba/jdk/temurin@21.0.11/bin/java
+5d1df0e2e000-5d1df0e2f000 rw-p 00002000 fc:00 1599327                    /root/.jabba/jdk/temurin@21.0.11/bin/java
+5d1e2c71f000-5d1e2c765000 rw-p 00000000 00:00 0                          [heap]
+72f630800000-72f630a70000 rwxp 00000000 00:00 0 
+72f630a70000-72f637d38000 ---p 00000000 00:00 0 
+72f637d38000-72f637fa8000 rwxp 00000000 00:00 0 
+72f637fa8000-72f6382c7000 ---p 00000000 00:00 0 
+72f6382c7000-72f638537000 rwxp 00000000 00:00 0 
+72f638537000-72f63f800000 ---p 00000000 00:00 0 
+72f63f800000-72f647fa8000 r--s 00000000 fc:00 1599448                    /root/.jabba/jdk/temurin@21.0.11/lib/modules
+72f648000000-72f64806f000 rw-p 00000000 00:00 0 
+72f64806f000-72f64c000000 ---p 00000000 00:00 0 
+72f64cfd4000-72f64d6ea000 rw-p 00000000 00:00 0 
+72f64d6ea000-72f64dc41000 ---p 00000000 00:00 0 
+72f64dc41000-72f64dc46000 rw-p 00000000 00:00 0 
+72f64dc46000-72f64dd2c000 ---p 00000000 00:00 0 
+72f64dd2c000-72f64dd31000 rw-p 00000000 00:00 0 
+72f64dd31000-72f64de17000 ---p 00000000 00:00 0 
+72f64de17000-72f64de1b000 ---p 00000000 00:00 0 
+72f64de1b000-72f64df17000 rw-p 00000000 00:00 0 
+72f64df17000-72f64df27000 r--p 00000000 fc:00 919487                     /usr/lib/x86_64-linux-gnu/libm.so.6
+72f64df27000-72f64dfa6000 r-xp 00010000 fc:00 919487                     /usr/lib/x86_64-linux-gnu/libm.so.6
+72f64dfa6000-72f64dffe000 r--p 0008f000 fc:00 919487                     /usr/lib/x86_64-linux-gnu/libm.so.6
+72f64dffe000-72f64dfff000 r--p 000e7000 fc:00 919487                     /usr/lib/x86_64-linux-gnu/libm.so.6
+72f64dfff000-72f64e000000 rw-p 000e8000 fc:00 919487                     /usr/lib/x86_64-linux-gnu/libm.so.6
+72f64e000000-72f64f435000 r-xp 00000000 fc:00 1599465                    /root/.jabba/jdk/temurin@21.0.11/lib/server/libjvm.so
+72f64f435000-72f64f50a000 r--p 01434000 fc:00 1599465                    /root/.jabba/jdk/temurin@21.0.11/lib/server/libjvm.so
+72f64f50a000-72f64f53a000 rw-p 01509000 fc:00 1599465                    /root/.jabba/jdk/temurin@21.0.11/lib/server/libjvm.so
+72f64f53a000-72f64f5a0000 rw-p 00000000 00:00 0 
+72f64f600000-72f64f628000 r--p 00000000 fc:00 919475                     /usr/lib/x86_64-linux-gnu/libc.so.6
+72f64f628000-72f64f7b0000 r-xp 00028000 fc:00 919475                     /usr/lib/x86_64-linux-gnu/libc.so.6
+72f64f7b0000-72f64f7ff000 r--p 001b0000 fc:00 919475                     /usr/lib/x86_64-linux-gnu/libc.so.6
+72f64f7ff000-72f64f803000 r--p 001fe000 fc:00 919475                     /usr/lib/x86_64-linux-gnu/libc.so.6
+72f64f803000-72f64f805000 rw-p 00202000 fc:00 919475                     /usr/lib/x86_64-linux-gnu/libc.so.6
+72f64f805000-72f64f812000 rw-p 00000000 00:00 0 
+72f64f88f000-72f64f894000 rw-p 00000000 00:00 0 
+72f64f894000-72f64f89b000 ---p 00000000 00:00 0 
+72f64f89b000-72f64f8bc000 r-xp 00000000 fc:00 1599472                    /root/.jabba/jdk/temurin@21.0.11/lib/libjava.so
+72f64f8bc000-72f64f8bd000 r--p 00020000 fc:00 1599472                    /root/.jabba/jdk/temurin@21.0.11/lib/libjava.so
+72f64f8bd000-72f64f8be000 rw-p 00021000 fc:00 1599472                    /root/.jabba/jdk/temurin@21.0.11/lib/libjava.so
+72f64f8be000-72f64f8bf000 rw-p 00000000 00:00 0 
+72f64f8bf000-72f64f8c7000 rw-s 00000000 fc:00 392498                     /tmp/hsperfdata_root/171931
+72f64f8c7000-72f64f8e2000 r-xp 00000000 fc:00 1599440                    /root/.jabba/jdk/temurin@21.0.11/lib/libjimage.so
+72f64f8e2000-72f64f8e3000 ---p 0001b000 fc:00 1599440                    /root/.jabba/jdk/temurin@21.0.11/lib/libjimage.so
+72f64f8e3000-72f64f8e5000 r--p 0001b000 fc:00 1599440                    /root/.jabba/jdk/temurin@21.0.11/lib/libjimage.so
+72f64f8e5000-72f64f8e6000 rw-p 0001d000 fc:00 1599440                    /root/.jabba/jdk/temurin@21.0.11/lib/libjimage.so
+72f64f8e6000-72f64f8e7000 r--p 00000000 fc:00 919906                     /usr/lib/x86_64-linux-gnu/librt.so.1
+72f64f8e7000-72f64f8e8000 r-xp 00001000 fc:00 919906                     /usr/lib/x86_64-linux-gnu/librt.so.1
+72f64f8e8000-72f64f8e9000 r--p 00002000 fc:00 919906                     /usr/lib/x86_64-linux-gnu/librt.so.1
+72f64f8e9000-72f64f8ea000 r--p 00002000 fc:00 919906                     /usr/lib/x86_64-linux-gnu/librt.so.1
+72f64f8ea000-72f64f8eb000 rw-p 00003000 fc:00 919906                     /usr/lib/x86_64-linux-gnu/librt.so.1
+72f64f8eb000-72f64f8ed000 rw-p 00000000 00:00 0 
+72f64f8ed000-72f64f8ee000 r--p 00000000 fc:00 919486                     /usr/lib/x86_64-linux-gnu/libdl.so.2
+72f64f8ee000-72f64f8ef000 r-xp 00001000 fc:00 919486                     /usr/lib/x86_64-linux-gnu/libdl.so.2
+72f64f8ef000-72f64f8f0000 r--p 00002000 fc:00 919486                     /usr/lib/x86_64-linux-gnu/libdl.so.2
+72f64f8f0000-72f64f8f1000 r--p 00002000 fc:00 919486                     /usr/lib/x86_64-linux-gnu/libdl.so.2
+72f64f8f1000-72f64f8f2000 rw-p 00003000 fc:00 919486                     /usr/lib/x86_64-linux-gnu/libdl.so.2
+72f64f8f2000-72f64f8f3000 r--p 00000000 fc:00 919748                     /usr/lib/x86_64-linux-gnu/libpthread.so.0
+72f64f8f3000-72f64f8f4000 r-xp 00001000 fc:00 919748                     /usr/lib/x86_64-linux-gnu/libpthread.so.0
+72f64f8f4000-72f64f8f5000 r--p 00002000 fc:00 919748                     /usr/lib/x86_64-linux-gnu/libpthread.so.0
+72f64f8f5000-72f64f8f6000 r--p 00002000 fc:00 919748                     /usr/lib/x86_64-linux-gnu/libpthread.so.0
+72f64f8f6000-72f64f8f7000 rw-p 00003000 fc:00 919748                     /usr/lib/x86_64-linux-gnu/libpthread.so.0
+72f64f8fb000-72f64f8fc000 ---p 00000000 00:00 0 
+72f64f8fc000-72f64f8fd000 r--p 00000000 00:00 0 
+72f64f8fd000-72f64f8fe000 ---p 00000000 00:00 0 
+72f64f8fe000-72f64f917000 r-xp 00000000 fc:00 1599439                    /root/.jabba/jdk/temurin@21.0.11/lib/libjli.so
+72f64f917000-72f64f918000 r--p 00018000 fc:00 1599439                    /root/.jabba/jdk/temurin@21.0.11/lib/libjli.so
+72f64f918000-72f64f919000 rw-p 00019000 fc:00 1599439                    /root/.jabba/jdk/temurin@21.0.11/lib/libjli.so
+72f64f919000-72f64f91b000 rw-p 00000000 00:00 0 
+72f64f91b000-72f64f91c000 r--p 00000000 fc:00 919464                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+72f64f91c000-72f64f947000 r-xp 00001000 fc:00 919464                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+72f64f947000-72f64f951000 r--p 0002c000 fc:00 919464                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+72f64f951000-72f64f953000 r--p 00036000 fc:00 919464                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+72f64f953000-72f64f955000 rw-p 00038000 fc:00 919464                     /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ffd50c66000-7ffd50c87000 rw-p 00000000 00:00 0                          [stack]
+7ffd50d0b000-7ffd50d0f000 r--p 00000000 00:00 0                          [vvar]
+7ffd50d0f000-7ffd50d11000 r-xp 00000000 00:00 0                          [vdso]
+ffffffffff600000-ffffffffff601000 --xp 00000000 00:00 0                  [vsyscall]
+Total number of mappings: 80
+
+JVMTI agents: none
+
+
+VM Arguments:
+jvm_args: -Dlog4j2.formatMsgNoLookups=true -Xmx4G -Xms4G 
+java_command: server.jar --installer-force --installer 21.1.228 nogui
+java_class_path (initial): server.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 2                                         {product} {ergonomic}
+   size_t InitialHeapSize                          = 4294967296                                {product} {command line}
+   size_t MaxHeapSize                              = 4294967296                                {product} {command line}
+   size_t MaxNewSize                               = 1431633920                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 196608                                    {product} {ergonomic}
+   size_t MinHeapSize                              = 4294967296                                {product} {command line}
+   size_t NewSize                                  = 1431633920                                {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5826188                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122916026                              {pd product} {ergonomic}
+   size_t OldSize                                  = 2863333376                                {product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122916026                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 4294967296                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseSerialGC                              = true                                      {product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+<release file has not been read>
+Environment Variables:
+JAVA_HOME=/root/.jabba/jdk/temurin@21.0.11
+PATH=/root/.jabba/jdk/temurin@21.0.11/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/root/.dotnet/tools
+SHELL=/bin/bash
+LANG=en_US.UTF-8
+TERM=xterm
+
+Active Locale:
+LC_ALL=C
+LC_COLLATE=C
+LC_CTYPE=C
+LC_MESSAGES=C
+LC_MONETARY=C
+LC_NUMERIC=C
+LC_TIME=C
+
+Signal Handlers:
+   SIGSEGV: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGBUS: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+    SIGFPE: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGPIPE: javaSignalHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGXFSZ: javaSignalHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGILL: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+   SIGUSR2: SR_handler in libjvm.so, mask=00000000000000000000000000000000, flags=SA_RESTART|SA_SIGINFO, blocked
+    SIGHUP: SIG_DFL, mask=00000000000000000000000000000000, flags=none, blocked
+    SIGINT: SIG_DFL, mask=00000000000000000000000000000000, flags=none, blocked
+   SIGTERM: SIG_DFL, mask=00000000000000000000000000000000, flags=none, blocked
+   SIGQUIT: UserHandler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, blocked
+   SIGTRAP: crash_handler in libjvm.so, mask=11100100010111111101111111111110, flags=SA_RESTART|SA_SIGINFO, unblocked
+
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=24.04
+DISTRIB_CODENAME=noble
+DISTRIB_DESCRIPTION="Ubuntu 24.04.4 LTS"
+uname: Linux 6.8.0-100-generic #100-Ubuntu SMP PREEMPT_DYNAMIC Tue Jan 13 16:40:06 UTC 2026 x86_64
+OS uptime: 8 days 1:06 hours
+libc: glibc 2.39 NPTL 2.39 
+rlimit (soft/hard): STACK 8192k/infinity , CORE 0k/infinity , NPROC 3526/3526 , NOFILE 1048576/1048576 , AS infinity/infinity , CPU infinity/infinity , DATA infinity/infinity , FSIZE infinity/infinity , MEMLOCK 123072k/123072k
+load average: 0.09 0.03 0.00
+
+/proc/meminfo:
+MemTotal:         984588 kB
+MemFree:           99124 kB
+MemAvailable:     332636 kB
+Buffers:           12800 kB
+Cached:           333024 kB
+SwapCached:         8476 kB
+Active:           262892 kB
+Inactive:         382992 kB
+Active(anon):     184836 kB
+Inactive(anon):   124076 kB
+Active(file):      78056 kB
+Inactive(file):   258916 kB
+Unevictable:       27576 kB
+Mlocked:           27576 kB
+SwapTotal:        999420 kB
+SwapFree:         256220 kB
+Zswap:                 0 kB
+Zswapped:              0 kB
+Dirty:             34900 kB
+Writeback:             0 kB
+AnonPages:        319288 kB
+Mapped:            95188 kB
+Shmem:                64 kB
+KReclaimable:      46904 kB
+Slab:             126388 kB
+SReclaimable:      46904 kB
+SUnreclaim:        79484 kB
+KernelStack:        5000 kB
+PageTables:        10944 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1491712 kB
+Committed_AS:    4429036 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:       27732 kB
+VmallocChunk:          0 kB
+Percpu:              584 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+Unaccepted:            0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      149376 kB
+DirectMap2M:      899072 kB
+DirectMap1G:           0 kB
+
+/sys/kernel/mm/transparent_hugepage/enabled: always [madvise] never
+/sys/kernel/mm/transparent_hugepage/hpage_pmd_size: 2097152
+/sys/kernel/mm/transparent_hugepage/defrag (defrag/compaction efforts parameter): always defer defer+madvise [madvise] never
+
+Process Memory:
+Virtual Size: 1890336K (peak: 4682032K)
+Resident Set Size: 22388K (peak: 22388K) (anon: 9344K, file: 13044K, shmem: 0K)
+Swapped out: 0K
+C-Heap outstanding allocations: 5055K, retained: 216K
+glibc malloc tunables: (default)
+
+/proc/sys/kernel/threads-max (system-wide limit on the number of threads): 7052
+/proc/sys/vm/max_map_count (maximum number of memory map areas a process may have): 1048576
+/proc/sys/vm/swappiness (control to define how aggressively the kernel swaps out anonymous memory): 60
+/proc/sys/kernel/pid_max (system-wide limit on number of process identifiers): 4194304
+
+container information not found.
+VMWare virtualization detected
+Steal ticks since vm start: 0
+Steal ticks percentage since vm start:  0.000
+
+CPU: total 1 (initial active 1) (1 cores per cpu, 1 threads per core) family 6 model 143 stepping 8 microcode 0x2b000461, cx8, cmov, fxsr, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, lzcnt, tsc, tscinvbit, avx, avx2, aes, erms, clmul, bmi1, bmi2, adx, avx512f, avx512dq, avx512cd, avx512bw, avx512vl, sha, fma, vzeroupper, clflush, clflushopt, clwb, hv, rdtscp, f16c, pku, ospke
+CPU Model and flags from /proc/cpuinfo:
+model name	: Intel(R) Xeon(R) Gold 5412U
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 invpcid avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xsaves arat pku ospke md_clear flush_l1d arch_capabilities
+
+Online cpus: 0
+Offline cpus: 
+BIOS frequency limitation: <Not Available>
+Frequency switch latency (ns): <Not Available>
+Available cpu frequencies: <Not Available>
+Current governor: <Not Available>
+Core performance/turbo boost: <Not Available>
+
+Memory: 4k page, physical 984588k(332636k free), swap 999420k(256220k free)
+Page Sizes: 4k
+
+vm_info: OpenJDK 64-Bit Server VM (21.0.11+10-LTS) for linux-amd64 JRE (21.0.11+10-LTS), built on 2026-04-21T00:00:00Z by "admin" with gcc 11.3.0
+
+END.
